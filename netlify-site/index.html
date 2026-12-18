@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Readiness Scorecard</title>
+    <meta name="description" content="Transparent 6-pillar Placement Readiness Scorecard platform with interactive calculator, weak-area diagnostics, and cohort leaderboard." />
+    <script>
+        try {
+            var t = localStorage.getItem('prs_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="#top" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor" opacity="0.65"/>
+                        <rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor" opacity="0.85"/>
+                        <rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Placement Readiness Scorecard</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#calculator" class="nav-link">Scorecard</a>
+                <a href="#preview" class="nav-link">Dashboards</a>
+                <a href="#how" class="nav-link">Methodology</a>
+                <a href="https://github.com/sagarkhadeai9-netizen/placement-readiness-scorecard" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle dark mode" title="Toggle theme">
+                    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a href="#calculator" class="btn-nav-primary">Try Scorecard</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="section-inner hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow-pill">
+                    <span class="pulse-dot"></span>
+                    Transparent 6-Pillar Readiness Engine
+                </div>
+                <h1 class="hero-title">
+                    Know Exactly Where You Stand.<br />
+                    <span class="gradient-text">Before Placement Season.</span>
+                </h1>
+                <p class="hero-sub">
+                    Evaluate your Coding &amp; DSA, Core CS, Aptitude, Logical Reasoning, Academic CGPA, and Communication skills with an explainable 0–100 Placement Readiness Score and automated weak-area action plan.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#calculator" class="btn btn-primary">Launch Scorecard Calculator &rarr;</a>
+                    <a href="#preview" class="btn btn-secondary">Explore Live Dashboards</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">6</span>
+                        <span class="stat-label">Weighted Pillars</span>
+                    </div>
+                    <div class="stat-sep"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">0–100</span>
+                        <span class="stat-label">Deterministic Score</span>
+                    </div>
+                    <div class="stat-sep"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">MSQ</span>
+                        <span class="stat-label">All-or-Nothing Grading</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Synced Hero Card -->
+            <div class="bento-hero-card">
+                <div class="card-head">
+                    <span class="card-kicker">Live Scorecard</span>
+                    <span id="heroBandPill" class="band-pill band-high">High Readiness</span>
+                </div>
+                <div class="ring-container">
+                    <svg width="160" height="160" viewBox="0 0 140 140">
+                        <defs>
+                            <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="50%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="70" cy="70" r="56" fill="none" stroke="var(--border)" stroke-width="11"/>
+                        <circle id="heroRingArc" cx="70" cy="70" r="56" fill="none" stroke="url(#heroRingGrad)" stroke-width="11"
+                                stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="63.3" transform="rotate(-90 70 70)"/>
+                    </svg>
+                    <div class="ring-center">
+                        <span id="heroScoreVal" class="ring-score">82</span>
+                        <span class="ring-max">/ 100</span>
+                    </div>
+                </div>
+                <div class="hero-mini-bars" id="heroMiniBars"></div>
+                <p class="card-footnote">Adjust sliders below to update in real time</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SCORECARD CALCULATOR -->
+    <section class="section tinted" id="calculator">
+        <div class="section-inner">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Interactive Simulator</span>
+                    <h2 class="section-title">Placement Readiness Scorecard</h2>
+                    <p class="section-desc">Enter your assessment scores and CGPA to compute your deterministic readiness index, cohort rank, and weak-area action plan.</p>
+                </div>
+                <div class="preset-group">
+                    <button type="button" class="preset-btn" data-preset="senior">Product-Ready (86)</button>
+                    <button type="button" class="preset-btn" data-preset="mid">Moderate Prep (68)</button>
+                    <button type="button" class="preset-btn" data-preset="starter">Needs Focus (47)</button>
+                </div>
+            </div>
+
+            <div class="calc-layout">
+                <!-- Inputs Panel -->
+                <div class="bento-panel inputs-panel">
+                    <div class="panel-header-row">
+                        <h3>Assessment Inputs</h3>
+                        <button type="button" id="saveLocalBtn" class="btn-ghost-sm">Save Locally</button>
+                    </div>
+                    <div class="sliders-list" id="slidersContainer"></div>
+                </div>
+
+                <!-- Results & Weak Area Plan -->
+                <div class="results-column">
+                    <div class="bento-panel score-summary-panel">
+                        <div class="summary-top">
+                            <div>
+                                <span class="muted-label">Readiness Verdict</span>
+                                <h3 id="verdictTitle" class="verdict-title">High Readiness</h3>
+                                <p id="verdictDesc" class="verdict-desc">Excellent! You are well prepared for placement technical interviews and drives.</p>
+                            </div>
+                            <div class="big-score-box">
+                                <span id="calcScoreVal" class="big-score">82</span>
+                                <span class="big-score-sub">/ 100</span>
+                            </div>
+                        </div>
+                        <div class="contrib-grid" id="contribGrid"></div>
+                    </div>
+
+                    <div class="bento-panel plan-panel">
+                        <div class="panel-header-row">
+                            <h3>Rule-Based Weak Area Action Plan</h3>
+                            <span id="weakCountBadge" class="chip-neutral">0 areas below 60%</span>
+                        </div>
+                        <div id="actionPlanList" class="action-plan-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE DASHBOARD & LEADERBOARD PREVIEW -->
+    <section class="section" id="preview">
+        <div class="section-inner">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">Platform Views</span>
+                    <h2 class="section-title">Student, Leaderboard &amp; Admin Preview</h2>
+                    <p class="section-desc">Explore how your live score flows into the Student Dashboard, deterministic Cohort Leaderboard, and Placement Cell Admin Analytics.</p>
+                </div>
+                <div class="tab-switcher" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="student">Student View</button>
+                    <button type="button" class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+                    <button type="button" class="tab-btn" data-tab="admin">Admin Analytics</button>
+                </div>
+            </div>
+
+            <!-- Tab 1: Student View -->
+            <div class="tab-pane active" id="tab-student">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Published Tests</span>
+                        <span class="kpi-val">12</span>
+                        <span class="kpi-meta">Across 5 readiness modules</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Completed</span>
+                        <span class="kpi-val">9</span>
+                        <span class="kpi-meta">75% syllabus coverage</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Live Cohort Rank</span>
+                        <span id="kpiRankVal" class="kpi-val">#2</span>
+                        <span class="kpi-meta">Out of 64 students</span>
+                    </div>
+                    <div class="kpi-card highlight">
+                        <span class="kpi-lbl">Readiness Score</span>
+                        <span id="kpiReadinessVal" class="kpi-val">82%</span>
+                        <span id="kpiBandLabel" class="kpi-meta">High Readiness</span>
+                    </div>
+                </div>
+
+                <div class="preview-split">
+                    <div class="bento-panel">
+                        <h3 class="panel-subtitle">Subject-Wise Performance</h3>
+                        <div id="subjectBarChart" class="bar-chart"></div>
+                    </div>
+                    <div class="bento-panel">
+                        <h3 class="panel-subtitle">Recent Assessment Attempts</h3>
+                        <div class="table-wrap">
+                            <table class="clean-table">
+                                <thead>
+                                    <tr>
+                                        <th>Assessment</th>
+                                        <th>Type</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>DSA Trees &amp; Graphs</strong></td>
+                                        <td>MCQ + MSQ</td>
+                                        <td><span class="mono">22 / 25</span></td>
+                                        <td><span class="pill-ok">88%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>DBMS Normalization &amp; SQL</strong></td>
+                                        <td>MCQ</td>
+                                        <td><span class="mono">21 / 25</span></td>
+                                        <td><span class="pill-ok">84%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Quantitative Aptitude Sprint</strong></td>
+                                        <td>MCQ</td>
+                                        <td><span class="mono">17 / 25</span></td>
+                                        <td><span class="pill-warn">68%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Corporate Verbal &amp; Grammar</strong></td>
+                                        <td>MCQ</td>
+                                        <td><span class="mono">19 / 25</span></td>
+                                        <td><span class="pill-ok">76%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Leaderboard -->
+            <div class="tab-pane" id="tab-leaderboard">
+                <div class="bento-panel">
+                    <div class="panel-header-row">
+                        <div>
+                            <h3 class="panel-subtitle">Cohort Placement Leaderboard (Live Ranked)</h3>
+                            <p class="muted-label">Sorted by Readiness Score &rarr; Final Exam &rarr; Subject Score &rarr; Profile Completion</p>
+                        </div>
+                        <span id="lbYourRankBadge" class="band-pill band-high">Your Rank: #2</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student</th>
+                                    <th>Department</th>
+                                    <th>CGPA</th>
+                                    <th>Readiness</th>
+                                    <th>Band</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Admin Analytics -->
+            <div class="tab-pane" id="tab-admin">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Total Students</span>
+                        <span class="kpi-val">184</span>
+                        <span class="kpi-meta">Comp, AI &amp; DS, IT</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">High Readiness (&ge;80%)</span>
+                        <span class="kpi-val">46</span>
+                        <span class="kpi-meta">25% of final-year batch</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Active Assessments</span>
+                        <span class="kpi-val">18</span>
+                        <span class="kpi-meta">14 Published · 4 Draft</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-lbl">Avg Cohort Score</span>
+                        <span class="kpi-val">71.4%</span>
+                        <span class="kpi-meta">+6.2% vs last month</span>
+                    </div>
+                </div>
+                <div class="bento-panel">
+                    <h3 class="panel-subtitle">Department Readiness Summary</h3>
+                    <div class="table-wrap">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Students</th>
+                                    <th>Avg Coding &amp; DSA</th>
+                                    <th>Avg Core CS</th>
+                                    <th>Readiness Index</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Computer Engineering</strong></td>
+                                    <td>72</td>
+                                    <td class="mono">78%</td>
+                                    <td class="mono">75%</td>
+                                    <td><span class="pill-ok">76.2%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AI &amp; Data Science</strong></td>
+                                    <td>58</td>
+                                    <td class="mono">74%</td>
+                                    <td class="mono">71%</td>
+                                    <td><span class="pill-ok">72.8%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Information Technology</strong></td>
+                                    <td>54</td>
+                                    <td class="mono">68%</td>
+                                    <td class="mono">69%</td>
+                                    <td><span class="pill-warn">68.5%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="section tinted" id="how">
+        <div class="section-inner">
+            <div class="section-head-center">
+                <span class="section-eyebrow">Architecture</span>
+                <h2 class="section-title">Built for Transparency &amp; Viva Clarity</h2>
+                <p class="section-desc">Full Python Django + MySQL backend with deterministic scoring, custom FNV salted password hashing, and recruiter-ready portfolios.</p>
+            </div>
+            <div class="method-grid">
+                <div class="method-card">
+                    <span class="method-num">01</span>
+                    <h3>All-or-Nothing MSQ Engine</h3>
+                    <p>Multiple-Select Questions require exact set equality (selected == correct) with zero partial credit to prevent guesswork.</p>
+                </div>
+                <div class="method-card">
+                    <span class="method-num">02</span>
+                    <h3>Weighted Readiness Index</h3>
+                    <p>Combines 25% Coding &amp; DSA, 25% Core CS, 15% Aptitude, 15% Logical Reasoning, 10% CGPA, and 10% Communication.</p>
+                </div>
+                <div class="method-card">
+                    <span class="method-num">03</span>
+                    <h3>Weak-Area Diagnostics</h3>
+                    <p>Automatically flags any module or topic under 60% and surfaces targeted study steps directly on the student scorecard.</p>
+                </div>
+                <div class="method-card">
+                    <span class="method-num">04</span>
+                    <h3>Recruiter Portfolio Export</h3>
+                    <p>Students maintain skills, projects, certifications, and academic records alongside verified readiness badges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="section-inner footer-inner">
+            <div class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor" opacity="0.65"/>
+                        <rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor" opacity="0.85"/>
+                        <rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Placement Readiness Scorecard</span>
+            </div>
+            <p class="footer-note">
+                Interactive Frontend on Netlify &middot; Full Django + MySQL source on
+                <a href="https://github.com/sagarkhadeai9-netizen/placement-readiness-scorecard" target="_blank" rel="noopener">GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

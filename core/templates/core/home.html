@@ -1,0 +1,414 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Readiness Scorecard</title>
+    <script>
+        try {
+            var t = localStorage.getItem('prs_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}" />
+</head>
+<body>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{% url 'core:home' %}" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor" opacity="0.65"/>
+                        <rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor" opacity="0.85"/>
+                        <rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Placement Readiness Scorecard</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#about" class="nav-link">How It Works</a>
+                <a href="#weights" class="nav-link">Scoring Formula</a>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle theme">
+                        <span class="icon-sun" style="display:none;align-items:center;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </span>
+                        <span class="icon-moon" style="display:inline-flex;align-items:center;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="dropdown" id="navSignInDropdown">
+                        <button class="nav-btn-secondary dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                            Sign In <span class="dropdown-caret">&#9662;</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{% url 'signin_student' %}" class="dropdown-item">Student Portal</a>
+                            <a href="{% url 'signin_admin' %}" class="dropdown-item">Admin Panel</a>
+                        </div>
+                    </div>
+                    <a href="{% url 'student:signup' %}" class="nav-btn-primary">Get Started</a>
+                </div>
+            </nav>
+
+            <!-- Hamburger for mobile — toggled by script.js -->
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Mobile menu drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" class="mobile-sublink">How It Works</a>
+            <a href="#weights" class="mobile-sublink">Scoring Formula</a>
+            <div class="mobile-dropdown" id="mobileSignInDropdown">
+                <button type="button" class="mobile-dropdown-toggle">
+                    Sign In <span class="dropdown-caret">&#9662;</span>
+                </button>
+                <div class="mobile-dropdown-menu">
+                    <a href="{% url 'signin_student' %}" class="mobile-sublink">Student Portal</a>
+                    <a href="{% url 'signin_admin' %}" class="mobile-sublink">Admin Panel</a>
+                </div>
+            </div>
+            <a href="{% url 'student:signup' %}" class="nav-btn-primary">Get Started</a>
+        </div>
+    </header>
+
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Transparent 6-Pillar Readiness Engine
+                </div>
+                <h1 class="hero-heading">
+                    Know Exactly Where<br />
+                    You Stand.<br />
+                    <span class="hero-heading-accent">Before Placement Season.</span>
+                </h1>
+                <p class="hero-sub">
+                    Benchmark your Coding &amp; DSA, Core CS, Aptitude, Logical Reasoning,
+                    CGPA, and Communication skills. Get an explainable
+                    <strong>Placement Readiness Score</strong> and an actionable weak-area roadmap.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'student:signup' %}" class="btn btn-primary">
+                        Start Assessment &rarr;
+                    </a>
+                    <div class="dropdown hero-dropdown" id="heroSignInDropdown">
+                        <button type="button" class="btn btn-secondary dropdown-toggle hero-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                            Sign In <span class="dropdown-caret">&#9662;</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{% url 'signin_student' %}" class="dropdown-item">Student Portal</a>
+                            <a href="{% url 'signin_admin' %}" class="dropdown-item">Admin Panel</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-stats-strip">
+                    <div class="hero-stat">
+                        <span class="stat-val">6</span>
+                        <span class="stat-lbl">Weighted Pillars</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-val">0–100</span>
+                        <span class="stat-lbl">Deterministic Index</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-val">Live</span>
+                        <span class="stat-lbl">Cohort Leaderboard</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Bento Score Preview Card -->
+            <div class="hero-card" aria-hidden="true">
+                <div class="card-top-row">
+                    <span class="card-label">Readiness Scorecard</span>
+                    <span class="card-pill-live">Preview</span>
+                </div>
+                <div class="score-ring-wrap">
+                    <svg class="score-ring-svg" width="136" height="136" viewBox="0 0 120 120">
+                        <defs>
+                            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="50%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--clr-border)" stroke-width="10"/>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+                                stroke-linecap="round" stroke-dasharray="258 314" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <div class="score-ring-center">
+                        <span class="score-number">82</span>
+                        <span class="score-slash">/ 100</span>
+                    </div>
+                </div>
+
+                <ul class="score-hints">
+                    <li class="hint-item hint-ok">
+                        <span>&#10003; Coding &amp; DSA</span>
+                        <span class="hint-pct">88%</span>
+                    </li>
+                    <li class="hint-item hint-ok">
+                        <span>&#10003; Core CS Subjects</span>
+                        <span class="hint-pct">84%</span>
+                    </li>
+                    <li class="hint-item hint-warn">
+                        <span>&#9888; Aptitude &amp; Quants</span>
+                        <span class="hint-pct">68%</span>
+                    </li>
+                </ul>
+                <p class="card-note">Sign up to unlock your personalized scorecard</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="how" id="about">
+        <div class="section-inner">
+            <div class="section-head-center">
+                <span class="section-eyebrow">Workflow</span>
+                <h2 class="section-heading">How It Works</h2>
+                <p class="section-sub">
+                    Four structured steps from profile setup to targeted interview readiness.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-top">
+                        <span class="step-number">01</span>
+                        <span class="step-tag">Onboarding</span>
+                    </div>
+                    <h3 class="step-title">Build Your Academic Profile</h3>
+                    <p class="step-desc">
+                        Add your CGPA, department, skills, certifications, and project portfolio
+                        to establish your academic baseline.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-top">
+                        <span class="step-number">02</span>
+                        <span class="step-tag">Assessments</span>
+                    </div>
+                    <h3 class="step-title">Attempt Timed MCQ &amp; MSQ Tests</h3>
+                    <p class="step-desc">
+                        Take curated quizzes across Coding &amp; DSA, Core CS, Aptitude,
+                        Logical Reasoning, and Communication with strict all-or-nothing MSQ grading.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-top">
+                        <span class="step-number">03</span>
+                        <span class="step-tag">Analytics</span>
+                    </div>
+                    <h3 class="step-title">Receive Your Readiness Score</h3>
+                    <p class="step-desc">
+                        Our deterministic 6-pillar weighted formula computes an explainable score
+                        from 0 to 100 and ranks you on the cohort leaderboard.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-top">
+                        <span class="step-number">04</span>
+                        <span class="step-tag">Action Plan</span>
+                    </div>
+                    <h3 class="step-title">Target Weak Areas Immediately</h3>
+                    <p class="step-desc">
+                        Review topic-level gaps, inspect detailed test solutions, and export a
+                        recruiter-ready portfolio to share with hiring teams.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="features" id="weights">
+        <div class="section-inner">
+            <div class="features-header">
+                <span class="section-eyebrow">Scoring Architecture</span>
+                <h2 class="section-heading">What the Platform Evaluates</h2>
+                <p class="section-sub">
+                    Every point in your Placement Readiness Score is transparent, auditable, and mapped to campus hiring criteria.
+                </p>
+            </div>
+
+            <div class="features-layout">
+                <div class="feature-list">
+                    <div class="feature-item" id="feat-1">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Technical &amp; Aptitude Mastery</h3>
+                            <p class="feature-desc">
+                                Evaluates Coding &amp; DSA, Core CS (DBMS, OS, CN, OOP), Quantitative Aptitude,
+                                Logical Reasoning, and Corporate Communication.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item" id="feat-2">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Deterministic Readiness Index</h3>
+                            <p class="feature-desc">
+                                No black-box guesswork — your score is computed from verified test attempts
+                                and normalized academic CGPA with real-time band classification.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item" id="feat-3">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Weak-Area Detection &amp; Portfolio</h3>
+                            <p class="feature-desc">
+                                Automatically flags sub-threshold topics below 60% and generates a clean
+                                shareable student portfolio with verified skill metrics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Scoring Weights -->
+                <div class="feature-panel">
+                    <div class="panel-top-head">
+                        <p class="panel-heading">Readiness Formula Breakdown</p>
+                        <span class="panel-chip">0 – 100 Scale</span>
+                    </div>
+                    <ul class="criteria-list">
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Coding &amp; DSA</span>
+                                <div class="criteria-bar"><span style="width: 100%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">25%</span>
+                        </li>
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Core CS Subjects (OOP, DBMS, OS, CN)</span>
+                                <div class="criteria-bar"><span style="width: 100%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">25%</span>
+                        </li>
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Aptitude &amp; Quantitative</span>
+                                <div class="criteria-bar"><span style="width: 60%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">15%</span>
+                        </li>
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Logical Reasoning</span>
+                                <div class="criteria-bar"><span style="width: 60%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">15%</span>
+                        </li>
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Normalized Academic CGPA</span>
+                                <div class="criteria-bar"><span style="width: 40%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">10%</span>
+                        </li>
+                        <li class="criteria-row">
+                            <div class="criteria-info">
+                                <span class="criteria-name">Communication Skills</span>
+                                <div class="criteria-bar"><span style="width: 40%;"></span></div>
+                            </div>
+                            <span class="criteria-weight">10%</span>
+                        </li>
+                        <li class="criteria-total-row">
+                            <span class="criteria-name">Total Readiness Index</span>
+                            <span class="criteria-weight">100 pts</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== CALL TO ACTION ===================== -->
+    <section class="cta">
+        <div class="section-inner">
+            <div class="cta-card">
+                <h2 class="cta-heading">Ready to benchmark your placement readiness?</h2>
+                <p class="cta-sub">
+                    Take timed assessments, inspect your weak-area diagnostics, and climb the college placement leaderboard.
+                </p>
+                <div class="cta-actions">
+                    <a href="{% url 'student:signup' %}" class="btn btn-primary">Create Student Account</a>
+                    <a href="{% url 'signin_student' %}" class="btn btn-cta-ghost">Student Sign In</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor" opacity="0.65"/>
+                        <rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor" opacity="0.85"/>
+                        <rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Placement Readiness Scorecard</span>
+            </div>
+            <p class="footer-copy">
+                Placement Readiness Scorecard &mdash; Transparent algorithmic assessment for campus recruitment.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'core/js/script.js' %}"></script>
+    <script src="{% static 'core/js/theme.js' %}"></script>
+
+</body>
+</html>
